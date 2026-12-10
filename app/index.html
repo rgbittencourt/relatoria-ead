@@ -72,6 +72,40 @@ body{padding-bottom:var(--rbar-h)}
 .radios{display:grid;gap:8px}
 .radios label{display:flex;gap:8px;align-items:flex-start;font-size:14px}
 .relcell{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.capa-hero{display:flex;align-items:center;gap:36px;flex-wrap:wrap;background:#1d3a52;color:#fff;border-radius:16px;padding:40px 44px}
+.capa-mark{width:148px;height:148px;flex:none}
+.capa-txt{flex:1 1 380px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.capa-eyebrow{margin:0;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#c9d7e4}
+.capa-h1{margin:0;font-family:var(--f-display);font-weight:600;font-size:clamp(40px,6vw,60px);line-height:1.02;color:#fff}
+.capa-h1 em{color:#d3b56e;font-weight:500}
+.capa-lede{margin:0;max-width:62ch;color:#dfe7ef;font-size:16.5px;line-height:1.55}
+.btn.capa-btn1{background:#d3b56e;border-color:#d3b56e;color:#1d2a36;font-weight:600;padding:10px 18px}
+.btn.capa-btn1:hover{background:#e0c587;border-color:#e0c587}
+.btn.capa-btn2{background:transparent;border-color:rgba(255,255,255,.5);color:#fff;padding:10px 18px}
+.btn.capa-btn2:hover{border-color:#fff}
+.capa-equipe{display:flex;gap:32px;flex-wrap:wrap;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px 32px}
+.capa-eq-lock{display:flex;align-items:center;gap:16px;flex:0 1 380px;min-width:0}
+.capa-eq-lock img{width:92px;height:92px;flex:none}
+.capa-eq-lock b{display:block;font-family:var(--f-display);font-weight:600;font-size:28px;line-height:1.05;color:#1d3a52}
+.capa-eq-lock span{display:block;font-size:18px;color:#36678c;font-weight:500;margin-top:4px}
+.capa-eq-lock small{display:block;font-size:13px;color:var(--muted);margin-top:8px;padding-top:8px;border-top:3px solid #d3b56e;width:fit-content}
+.capa-eq-txt{flex:1 1 380px;display:grid;gap:8px;min-width:0}
+.capa-eq-txt p{margin:0;font-size:15px;line-height:1.55;max-width:70ch}
+:root[data-theme="dark"] .capa-eq-lock b{color:#e3e9ef}:root[data-theme="dark"] .capa-eq-lock span{color:#8fb3cc}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .capa-eq-lock b{color:#e3e9ef}:root:not([data-theme="light"]) .capa-eq-lock span{color:#8fb3cc}}
+.capa-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.capa-card{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px;min-height:118px;box-sizing:border-box}
+.capa-card:hover{border-color:var(--accent);box-shadow:0 1px 0 var(--accent)}
+.capa-card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.capa-card b{font-family:var(--f-display);font-size:19px;font-weight:600;color:var(--ink)}
+.capa-card span{font-size:14px;color:var(--muted);line-height:1.45;flex:1}
+.capa-card i{font-style:normal;font-size:13px;color:var(--accent);font-weight:600}
+.capa-passos{counter-reset:cp;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.capa-passos li{display:flex;flex-direction:column;gap:6px;padding-top:12px;border-top:2px solid var(--line)}
+.capa-passos li::before{counter-increment:cp;content:counter(cp);font-family:var(--f-mono);font-size:13px;color:#9a7a2e}
+.capa-passos b{font-family:var(--f-display);font-size:17px;font-weight:600}
+.capa-passos span{font-size:14px;color:var(--muted);line-height:1.45}
+@media (max-width:600px){.capa-hero{padding:28px 22px;gap:20px}.capa-mark{width:96px;height:96px}}
 .retlist{display:grid;gap:6px;margin-top:8px}
 .retlist>div{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--line);border-radius:6px;padding:8px 10px}
 .toc{display:flex;flex-wrap:wrap;gap:6px}
@@ -225,7 +259,7 @@ details.guide summary{cursor:pointer;color:var(--accent);font-size:13.5px;font-w
 
 <div class="app">
   <aside class="side">
-    <div class="eqlock" role="img" aria-label="Equipe Multidisciplinar de Educação a Distância"><img src="img/equipe-mark-dark.svg" alt="" width="48" height="48"><div><b>Equipe Multidisciplinar</b><span>de Educação a Distância</span></div></div>
+    <div class="eqlock" data-go="capa" title="Início" style="cursor:pointer" role="img" aria-label="Equipe Multidisciplinar de Educação a Distância"><img src="img/equipe-mark-dark.svg" alt="" width="48" height="48"><div><b>Equipe Multidisciplinar</b><span>de Educação a Distância</span></div></div>
     <div class="brand appname">Relatoria <em>EaD</em><small>Pareceres EaD dos PPCs</small></div>
     <nav class="nav" id="nav" aria-label="Seções"></nav>
     <div class="who" id="who"></div>
@@ -239,7 +273,7 @@ details.guide summary{cursor:pointer;color:var(--accent);font-size:13.5px;font-w
   <span><span class="r-k">Desenvolvido pelos</span> <strong>Profs. Rogério Bittencourt &amp; Sabrina Bleicher</strong></span>
   <img class="r-ino" src="img/inovalab-sig.png" alt="Logotipo do INOVALAB" width="43" height="26">
   <span class="r-sep r-s2" aria-hidden="true"></span>
-  <span class="r-app"><img src="img/relatoria-mark.svg" alt="" width="18" height="18"><span>Relatoria <em>EaD</em> · NEaD</span> <em class="r-ver" title="v1.5.4 (09/12/2026): nome do relator sem indicações extras. v1.5.3 (09/12/2026): relator definido pelo nome digitado. v1.5.2 (09/12/2026): trocar, designar ou assumir o relator direto no Painel. v1.5.1 (09/12/2026): trocar, designar ou deixar o relator. v1.5.0 (09/12/2026): aba Devolutiva no Google Docs (Modo Sugestão, tudo em vermelho, parecer anexado ou separado). v1.4.0 (09/12/2026): prazos do Painel com a origem de cada data e edição das datas da equipe. v1.3.0 (09/12/2026): Painel com prazos e pauta; aba Histórico; Indicadores; Biblioteca de normas com filtros e ficha completa; Manual reorganizado. v1.2.0 (09/12/2026): menu em dois grupos; Normativas e orientações editável (incluir, editar, revogar, retirar e restaurar, com busca); Manual de uso. v1.1.6 (09/12/2026): EaD do nome do app no estilo da barra de créditos. v1.1.5 (09/12/2026): nome do app abaixo da assinatura da Equipe. v1.1.4 (09/12/2026): assinatura da Equipe (versão em fundo escuro) no canto superior esquerdo. v1.1.3 (09/12/2026): logo da Equipe Multidisciplinar no canto superior esquerdo. v1.1.2 (09/12/2026): logo da Equipe Multidisciplinar de EaD no cabeçalho do Painel. v1.1.1 (09/12/2026): logos do IFSC e do INOVALAB só na barra de créditos. v1.1.0 (09/12/2026): marca do app e barra de créditos. v1.0.0 (20/10/2026): painel, análise dos 17 itens, pré-análise com o Claude, parecer, normativas e fluxo.">v1.5.4</em></span>
+  <span class="r-app"><img src="img/relatoria-mark.svg" alt="" width="18" height="18"><span>Relatoria <em>EaD</em> · NEaD</span> <em class="r-ver" title="v1.6.0 (10/12/2026): capa (Início) com resumo, atalhos e como funciona. v1.5.4 (09/12/2026): nome do relator sem indicações extras. v1.5.3 (09/12/2026): relator definido pelo nome digitado. v1.5.2 (09/12/2026): trocar, designar ou assumir o relator direto no Painel. v1.5.1 (09/12/2026): trocar, designar ou deixar o relator. v1.5.0 (09/12/2026): aba Devolutiva no Google Docs (Modo Sugestão, tudo em vermelho, parecer anexado ou separado). v1.4.0 (09/12/2026): prazos do Painel com a origem de cada data e edição das datas da equipe. v1.3.0 (09/12/2026): Painel com prazos e pauta; aba Histórico; Indicadores; Biblioteca de normas com filtros e ficha completa; Manual reorganizado. v1.2.0 (09/12/2026): menu em dois grupos; Normativas e orientações editável (incluir, editar, revogar, retirar e restaurar, com busca); Manual de uso. v1.1.6 (09/12/2026): EaD do nome do app no estilo da barra de créditos. v1.1.5 (09/12/2026): nome do app abaixo da assinatura da Equipe. v1.1.4 (09/12/2026): assinatura da Equipe (versão em fundo escuro) no canto superior esquerdo. v1.1.3 (09/12/2026): logo da Equipe Multidisciplinar no canto superior esquerdo. v1.1.2 (09/12/2026): logo da Equipe Multidisciplinar de EaD no cabeçalho do Painel. v1.1.1 (09/12/2026): logos do IFSC e do INOVALAB só na barra de créditos. v1.1.0 (09/12/2026): marca do app e barra de créditos. v1.0.0 (20/10/2026): painel, análise dos 17 itens, pré-análise com o Claude, parecer, normativas e fluxo.">v1.6.0</em></span>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -425,7 +459,8 @@ const BIB = [
 const S = {view:"painel", cid:null, tab:"itens", cursos:{}, analises:{}, loaded:{c:false,a:false},
   db:null, user:null, sample:null, mcp:null, me:null, profiles:{}, canWrite:null,
   busy:{}, msg:{}, drafts:{}, search:{}, config:{}, cronoEdit:false, cronoDraft:null, dv:{}, dvA:{}, relPick:null, bibFiltro:"Todos", bibOrig:"Todas", bibAp:"Todos", bibSit:"vigor", bibBusca:"", normas:{}, normaEdit:null, nf:null, isEditor:false};
-try{ const v = localStorage.getItem("rel-view"); if(v) S.view = v; const c = localStorage.getItem("rel-cid"); if(c) S.cid = c; }catch(e){}
+S.view = "capa";
+try{ const c = localStorage.getItem("rel-cid"); if(c) S.cid = c; }catch(e){}
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const hoje = () => new Date().toLocaleDateString("pt-BR");
@@ -490,15 +525,15 @@ function handleDbErr(e){
 }
 
 /* ---------- Render ---------- */
-const NAV = [["Trabalho",[["painel","Painel"],["analise","Análise"],["indicadores","Indicadores"]]],["Referência",[["normas","Biblioteca"],["fluxo","Fluxo"],["manual","Manual"]]]];
+const NAV = [["",[["capa","Início"]]],["Trabalho",[["painel","Painel"],["analise","Análise"],["indicadores","Indicadores"]]],["Referência",[["normas","Biblioteca"],["fluxo","Fluxo"],["manual","Manual"]]]];
 function go(view, cid){ S.view=view; if(cid!==undefined) S.cid=cid; try{localStorage.setItem("rel-view",view); if(S.cid) localStorage.setItem("rel-cid",S.cid);}catch(e){} render(); window.scrollTo(0,0); }
 
 function render(){
-  document.getElementById("nav").innerHTML = NAV.map(([g,its]) => `<div class="grp">${g}</div>` + its.map(([k,l]) => `<button data-go="${k}" ${S.view===k?'aria-current="page"':''}>${l}</button>`).join("")).join("");
+  document.getElementById("nav").innerHTML = NAV.map(([g,its]) => (g ? `<div class="grp">${g}</div>` : "") + its.map(([k,l]) => `<button data-go="${k}" ${S.view===k?'aria-current="page"':''}>${l}</button>`).join("")).join("");
   const who = document.getElementById("who");
   who.innerHTML = S.me && S.me.id ? `<img alt="" src="${esc(S.me.avatarUrl)}"><span>${esc(S.me.name||"Você")}</span>` : "";
   const ae = document.activeElement, keep = ae && ae.id && main.contains(ae) ? {id:ae.id, v:ae.value, s:ae.selectionStart, e:ae.selectionEnd} : null;
-  const html = S.view==="painel" ? vPainel() : S.view==="analise" ? vAnalise() : S.view==="normas" ? vNormas() : S.view==="manual" ? vManual() : S.view==="indicadores" ? vIndicadores() : vFluxo();
+  const html = S.view==="capa" ? vCapa() : S.view==="painel" ? vPainel() : S.view==="analise" ? vAnalise() : S.view==="normas" ? vNormas() : S.view==="manual" ? vManual() : S.view==="indicadores" ? vIndicadores() : vFluxo();
   main.innerHTML = `<div class="wrap">${html}</div>`;
   if(keep){ const el = document.getElementById(keep.id); if(el){ if("value" in el && el.tagName!=="SELECT") el.value = keep.v; el.focus(); try{ el.setSelectionRange(keep.s, keep.e); }catch(e){} } }
   resolvePeople();
@@ -975,6 +1010,7 @@ function vManual(){
       <p>Cada relator analisa o PPC do seu curso item por item, com a lista de verificação, o Guia de preenchimento e a base normativa lado a lado. A equipe acompanha o andamento de todos os cursos num só lugar, e as análises ficam salvas na própria página, compartilhadas entre todos.</p>
       <h3>As telas</h3>
       <ul>
+        <li>Início: a capa, com o resumo do momento (cursos no fluxo, pauta, prazo) e os atalhos para cada área. É a tela que abre primeiro.</li>
         <li>Painel: os cursos, os prazos da graduação (contagem até 20/05/2027) e a pauta da próxima reunião de validação.</li>
         <li>Análise: a ficha de um curso, com as abas Identificação, Itens a conferir, Parecer, Devolutiva e Histórico.</li>
         <li>Indicadores: estatísticas e gráficos calculados a partir das análises gravadas.</li>
@@ -1058,6 +1094,7 @@ function vManual(){
       </ul>
       <h3>Versões</h3>
       <ul>
+        <li>v1.6.0 (10/12/2026): capa (Início), com resumo do momento, atalhos e como funciona.</li>
         <li>v1.5.4 (09/12/2026): o nome do relator aparece sem indicações extras no Painel, na ficha e nos Indicadores.</li>
         <li>v1.5.3 (09/12/2026): relator pode ser definido pelo nome digitado, mesmo sem acesso à página.</li>
         <li>v1.5.2 (09/12/2026): trocar, designar ou assumir o relator direto no Painel.</li>
@@ -1090,7 +1127,7 @@ async function criarManualDoc(){
   S.busy.mdoc = true; S.msg.mdoc = ""; render();
   try{
     while(new TextEncoder().encode(md).length > 31000) md = md.slice(0, md.length-2000);
-    const r = await S.mcp.callTool("Claude Docs","batch",{container:{kind:"project",create:{name:"Manual de uso – Relatoria EaD v1.5.4",doc:{markdown:md}}},batch:[]});
+    const r = await S.mcp.callTool("Claude Docs","batch",{container:{kind:"project",create:{name:"Manual de uso – Relatoria EaD v1.6.0",doc:{markdown:md}}},batch:[]});
     const url = r.payload?.url;
     S.msg.mdocOk = true; S.msg.mdoc = httpsUrl(url) ? `Documento criado. <a href="${esc(url)}" target="_blank" rel="noopener">Abrir</a>` : "Documento criado no Claude Docs.";
   }catch(e){
@@ -1590,6 +1627,52 @@ function relDefinir(id, cidX){
   if(id && !(id===S.me?.id && !c.relatorId)) patch.hist[patch.hist.length-1].alvo = id;
   if(id && c.etapa==="Entrada e triagem") patch.etapa = "Verificação";
   writeCurso(cid, patch); S.relPick = null; toast(id ? "Relator atualizado." : "Curso sem relator."); render();
+}
+
+/* ---------- Capa (v1.6.0) ---------- */
+function vCapa(){
+  const dados = S.db && S.loaded.c;
+  const ids = dados ? Object.keys(S.cursos).filter(i => S.cursos[i].etapa!=="Fora do fluxo") : [];
+  const nPauta = dados ? pautaItens().length : 0;
+  const nReq = dados ? ids.filter(i => { const c = S.cursos[i], a = analise(i); return (a.parecer?.conclusao || resumo(a, c.tipo).concl)==="Requer revisão"; }).length : 0;
+  const dias = diasAte(PRAZO_GRAD);
+  const atalhos = [
+    ["painel","Painel","Todos os cursos, prazos da graduação e a pauta da próxima reunião."],
+    ["analise","Análise","A ficha de cada curso: 17 itens, parecer, devolutiva e histórico."],
+    ["indicadores","Indicadores","Onde os PPCs mais falham e como anda o cronograma."],
+    ["normas","Biblioteca","Normas, decretos, portarias e orientações da equipe."],
+    ["fluxo","Fluxo","As etapas do PPC com EaD e o encaminhamento de cada caso."],
+    ["manual","Manual","O passo a passo de tudo, com os 17 itens explicados."]
+  ];
+  const passos = [["Analisar","O relator confere o PPC item por item, com o Guia e a base normativa ao lado."],["Validar","A equipe valida o parecer na reunião, pela pauta do Painel."],["Devolver","A devolutiva vai ao Google Docs, com os apontamentos no próprio texto."],["Registrar","O GT revisa, o relator confere e o NEaD emite o parecer final."]];
+  return `<section class="capa-hero">
+      <img class="capa-mark" src="img/relatoria-mark.svg" alt="" width="148" height="148">
+      <div class="capa-txt">
+        <p class="capa-eyebrow">Ferramenta de relatoria dos PPCs com carga horária a distância</p>
+        <h1 class="capa-h1">Relatoria <em>EaD</em></h1>
+        <p class="capa-lede">Análise da carga horária a distância nos Projetos Pedagógicos de Curso presenciais do IFSC Câmpus Florianópolis-Continente, com o parecer do NEaD previsto na Res. CEPE/IFSC nº 79/2026, art. 13, XIX.</p>
+        <div class="row" style="gap:10px;margin-top:6px"><button class="btn capa-btn1" data-go="painel">Abrir o Painel</button><button class="btn capa-btn2" data-go="manual">Ler o Manual</button></div>
+      </div>
+    </section>
+    ${dados ? `<div class="stats">
+      <div class="stat"><b>${ids.length}</b><span>cursos no fluxo</span></div>
+      <div class="stat"><b>${nPauta}</b><span>pareceres na pauta da próxima reunião</span></div>
+      <div class="stat"><b>${nReq}</b><span>cursos com conclusão "requer revisão"</span></div>
+      <div class="stat"><b>${dias>0?dias:0}</b><span>dias até 20/05/2027, prazo da graduação</span></div>
+    </div>` : ""}
+    <section class="capa-equipe">
+      <div class="capa-eq-lock"><img src="img/equipe-mark.svg" alt="" width="92" height="92"><div><b>Equipe Multidisciplinar</b><span>de Educação a Distância</span><small>NEaD · IFSC Câmpus Florianópolis-Continente</small></div></div>
+      <div class="capa-eq-txt">
+        <p>A Relatoria EaD é a ferramenta de trabalho da Equipe Multidisciplinar de EaD do câmpus. Designada por portaria e coordenada pelo coordenador do NEaD, a equipe reúne docentes de diferentes áreas, pedagogos e técnicos-administrativos.</p>
+        <p>Cabe a ela orientar a elaboração dos PPCs quanto à legislação e às diretrizes de EaD, fazer a análise prévia dos PPCs com carga horária a distância, orientar e validar o material didático, apoiar a organização das unidades curriculares no AVA e promover formações em EaD (Res. CEPE/IFSC nº 79/2026, arts. 17 a 19).</p>
+      </div>
+    </section>
+    <section style="display:flex;flex-direction:column;gap:12px"><h2>Por onde começar</h2>
+      <div class="capa-grid">${atalhos.map(([k,t,d]) => `<button class="capa-card" data-go="${k}"><b>${t}</b><span>${d}</span><i aria-hidden="true">Abrir →</i></button>`).join("")}</div>
+    </section>
+    <section class="panel" style="display:flex;flex-direction:column;gap:12px"><h2>Como funciona</h2>
+      <ol class="capa-passos">${passos.map(([t,d]) => `<li><b>${t}</b><span>${d}</span></li>`).join("")}</ol>
+    </section>`;
 }
 
 /* ---------- Pessoas ---------- */

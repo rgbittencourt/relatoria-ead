@@ -2,6 +2,10 @@
 
 Relatoria EaD segue o versionamento semântico (MAJOR.MINOR.PATCH): correção sobe o último número, recurso novo sobe o do meio, e mudança que altera o jeito de trabalhar ou os dados guardados sobe o primeiro.
 
+## 1.6.0 – 10/12/2026
+
+- Capa (Início) com destaque para o app e para a Equipe Multidisciplinar, resumo do momento e atalhos
+
 ## 1.5.4 – 09/12/2026
 
 - Nome do relator sem indicações extras no Painel, na ficha e nos Indicadores
