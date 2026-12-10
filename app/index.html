@@ -239,7 +239,7 @@ details.guide summary{cursor:pointer;color:var(--accent);font-size:13.5px;font-w
   <span><span class="r-k">Desenvolvido pelos</span> <strong>Profs. Rogério Bittencourt &amp; Sabrina Bleicher</strong></span>
   <img class="r-ino" src="img/inovalab-sig.png" alt="Logotipo do INOVALAB" width="43" height="26">
   <span class="r-sep r-s2" aria-hidden="true"></span>
-  <span class="r-app"><img src="img/relatoria-mark.svg" alt="" width="18" height="18"><span>Relatoria <em>EaD</em> · NEaD</span> <em class="r-ver" title="v1.5.2 (09/12/2026): trocar, designar ou assumir o relator direto no Painel. v1.5.1 (09/12/2026): trocar, designar ou deixar o relator. v1.5.0 (09/12/2026): aba Devolutiva no Google Docs (Modo Sugestão, tudo em vermelho, parecer anexado ou separado). v1.4.0 (09/12/2026): prazos do Painel com a origem de cada data e edição das datas da equipe. v1.3.0 (09/12/2026): Painel com prazos e pauta; aba Histórico; Indicadores; Biblioteca de normas com filtros e ficha completa; Manual reorganizado. v1.2.0 (09/12/2026): menu em dois grupos; Normativas e orientações editável (incluir, editar, revogar, retirar e restaurar, com busca); Manual de uso. v1.1.6 (09/12/2026): EaD do nome do app no estilo da barra de créditos. v1.1.5 (09/12/2026): nome do app abaixo da assinatura da Equipe. v1.1.4 (09/12/2026): assinatura da Equipe (versão em fundo escuro) no canto superior esquerdo. v1.1.3 (09/12/2026): logo da Equipe Multidisciplinar no canto superior esquerdo. v1.1.2 (09/12/2026): logo da Equipe Multidisciplinar de EaD no cabeçalho do Painel. v1.1.1 (09/12/2026): logos do IFSC e do INOVALAB só na barra de créditos. v1.1.0 (09/12/2026): marca do app e barra de créditos. v1.0.0 (20/10/2026): painel, análise dos 17 itens, pré-análise com o Claude, parecer, normativas e fluxo.">v1.5.2</em></span>
+  <span class="r-app"><img src="img/relatoria-mark.svg" alt="" width="18" height="18"><span>Relatoria <em>EaD</em> · NEaD</span> <em class="r-ver" title="v1.5.3 (09/12/2026): relator definido pelo nome digitado. v1.5.2 (09/12/2026): trocar, designar ou assumir o relator direto no Painel. v1.5.1 (09/12/2026): trocar, designar ou deixar o relator. v1.5.0 (09/12/2026): aba Devolutiva no Google Docs (Modo Sugestão, tudo em vermelho, parecer anexado ou separado). v1.4.0 (09/12/2026): prazos do Painel com a origem de cada data e edição das datas da equipe. v1.3.0 (09/12/2026): Painel com prazos e pauta; aba Histórico; Indicadores; Biblioteca de normas com filtros e ficha completa; Manual reorganizado. v1.2.0 (09/12/2026): menu em dois grupos; Normativas e orientações editável (incluir, editar, revogar, retirar e restaurar, com busca); Manual de uso. v1.1.6 (09/12/2026): EaD do nome do app no estilo da barra de créditos. v1.1.5 (09/12/2026): nome do app abaixo da assinatura da Equipe. v1.1.4 (09/12/2026): assinatura da Equipe (versão em fundo escuro) no canto superior esquerdo. v1.1.3 (09/12/2026): logo da Equipe Multidisciplinar no canto superior esquerdo. v1.1.2 (09/12/2026): logo da Equipe Multidisciplinar de EaD no cabeçalho do Painel. v1.1.1 (09/12/2026): logos do IFSC e do INOVALAB só na barra de créditos. v1.1.0 (09/12/2026): marca do app e barra de créditos. v1.0.0 (20/10/2026): painel, análise dos 17 itens, pré-análise com o Claude, parecer, normativas e fluxo.">v1.5.3</em></span>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -507,7 +507,7 @@ const main = document.getElementById("main");
 
 function relatorHtml(c){
   if(c.relatorId){ const p = S.profiles[c.relatorId]; return esc(p?.name || "Relator(a) designado(a)") + (p?.isMe?' <span class="chip c-acc">você</span>':''); }
-  return c.relatorPrevisto ? esc(c.relatorPrevisto)+' <span class="hint">(previsto)</span>' : '<span class="muted">sem relator</span>';
+  return c.relatorPrevisto ? esc(c.relatorPrevisto)+' <span class="hint">(nome digitado)</span>' : '<span class="muted">sem relator</span>';
 }
 function semDb(){
   return `<div class="panel empty">Os cursos e as análises da equipe ficam guardados nesta página e aparecem quando ela é aberta no Claude com sua conta. As abas Normativas e Fluxo funcionam normalmente.</div>`;
@@ -565,7 +565,7 @@ function vAnalise(){
   let corpo = S.tab==="ident" ? tIdent(c,a,ro) : S.tab==="parecer" ? tParecer(c,a,r,ro) : S.tab==="hist" ? tHist(c) : S.tab==="devol" ? tDevolutiva(c,a,ro) : tItens(c,a,m,ro);
   return `<header class="row" style="justify-content:space-between;align-items:flex-end">
       <div><p class="eyebrow">${esc(c.tipo)} · ${esc(c.ppcVersao||"PPC a confirmar")}</p><h1>${esc(c.nome)}</h1>
-      <p class="lede">Relator: ${relatorHtml(c)}${!c.relatorId && S.me?.id && !ro ? ` · <button class="btn small" data-act="assumir">Assumir relatoria</button>`:""}${!ro && S.user && (S.isEditor===true || (c.relatorId && c.relatorId===S.me?.id)) ? ` · <button class="btn small" data-act="rel-trocar">${c.relatorId?"Trocar relator":"Designar relator"}</button>` : ""}${!ro && c.relatorId && c.relatorId===S.me?.id ? ` · <button class="btn small" data-act="rel-deixar">Deixar a relatoria</button>` : ""}</p>${relPickBox(c, S.cid)}</div>
+      <p class="lede">Relator: ${relatorHtml(c)}${!c.relatorId && !c.relatorPrevisto && S.me?.id && !ro ? ` · <button class="btn small" data-act="assumir">Assumir relatoria</button>`:""}${!ro && S.user && (S.isEditor===true || (c.relatorId && c.relatorId===S.me?.id)) ? ` · <button class="btn small" data-act="rel-trocar">${c.relatorId || c.relatorPrevisto?"Trocar relator":"Designar relator"}</button>` : ""}${!ro && c.relatorId && c.relatorId===S.me?.id ? ` · <button class="btn small" data-act="rel-deixar">Deixar a relatoria</button>` : ""}</p>${relPickBox(c, S.cid)}</div>
       <button class="btn" data-go="painel">Voltar ao painel</button></header>
     <div class="panel fields">
       <div class="field"><label for="c-sit">Situação do PPC</label><select id="c-sit" data-curso="situacao" ${ro?"disabled":""}>${SITPPC.map(s=>`<option ${s===(c.situacao||"A verificar")?"selected":""}>${s}</option>`).join("")}</select></div>
@@ -995,7 +995,7 @@ function vManual(){
       <h3>3.2 Assumir a relatoria</h3>
       <ol><li>Abra o curso no Painel e clique em "Assumir relatoria".</li><li>Confirme com o coordenador do curso a versão vigente do PPC e se ele está publicado, em revisão ou alteração, ou em construção.</li><li>Ajuste Situação do PPC e Etapa do fluxo. O quadro "Encaminhamento previsto no Fluxo" mostra o que fazer nesse caso.</li></ol>
       <h3>3.2.1 Trocar o relator</h3>
-      <ol><li>No Painel, na coluna Relator, clique em "Trocar" (ou "Designar", num curso sem relator); também dá para trocar na Análise do curso, em "Trocar relator". O botão aparece para Editores da página e para o próprio relator. Um curso sem relator mostra "Assumir" para quem quiser assumi-lo.</li><li>Busque a pessoa pelo nome e clique nela. Só aparecem pessoas da organização com acesso à página.</li><li>Para deixar o curso sem relator, use "Deixar sem relator"; o próprio relator também pode usar "Deixar a relatoria". Um curso sem relator pode ser assumido por qualquer Contribuidor.</li><li>A troca fica registrada na aba Histórico. A análise já preenchida continua no curso.</li></ol>
+      <ol><li>No Painel, na coluna Relator, clique em "Trocar" (ou "Designar", num curso sem relator); também dá para trocar na Análise do curso, em "Trocar relator". O botão aparece para Editores da página e para o próprio relator. Um curso sem relator mostra "Assumir" para quem quiser assumi-lo.</li><li>Digite o nome do novo relator e clique em "Usar … como relator". Se a pessoa já tiver acesso à página, ela também aparece numa lista e pode ser escolhida pela conta, o que mantém o nome sempre atualizado.</li><li>Quem for definido pelo nome digitado só consegue preencher a análise depois de receber acesso de Contribuidor à página, no botão Compartilhar do Claude.</li><li>Para deixar o curso sem relator, use "Deixar sem relator"; o próprio relator também pode usar "Deixar a relatoria". Um curso sem relator pode ser assumido por qualquer Contribuidor.</li><li>A troca fica registrada na aba Histórico. A análise já preenchida continua no curso.</li></ol>
       <h3>3.3 Vincular o PPC</h3>
       <ol><li>Na aba Identificação, em "PPC no Google Drive", clique em Buscar PPC. A busca olha só a pasta de PPCs da equipe.</li><li>Clique no arquivo certo para vinculá-lo.</li><li>Sem o conector do Google Drive, cole o texto do PPC no campo da aba Itens a conferir.</li></ol>
       <h3>3.4 Rodar a pré-análise</h3>
@@ -1058,6 +1058,7 @@ function vManual(){
       </ul>
       <h3>Versões</h3>
       <ul>
+        <li>v1.5.3 (09/12/2026): relator pode ser definido pelo nome digitado, mesmo sem acesso à página.</li>
         <li>v1.5.2 (09/12/2026): trocar, designar ou assumir o relator direto no Painel.</li>
         <li>v1.5.1 (09/12/2026): trocar, designar ou deixar o relator de um curso, com registro no Histórico.</li>
         <li>v1.5.0 (09/12/2026): aba Devolutiva, com apontamentos em Modo Sugestão e em vermelho no Google Docs, a partir de PPC em Google Docs, DOCX ou PDF, e parecer anexado no fim ou em documento separado.</li>
@@ -1088,7 +1089,7 @@ async function criarManualDoc(){
   S.busy.mdoc = true; S.msg.mdoc = ""; render();
   try{
     while(new TextEncoder().encode(md).length > 31000) md = md.slice(0, md.length-2000);
-    const r = await S.mcp.callTool("Claude Docs","batch",{container:{kind:"project",create:{name:"Manual de uso – Relatoria EaD v1.5.2",doc:{markdown:md}}},batch:[]});
+    const r = await S.mcp.callTool("Claude Docs","batch",{container:{kind:"project",create:{name:"Manual de uso – Relatoria EaD v1.5.3",doc:{markdown:md}}},batch:[]});
     const url = r.payload?.url;
     S.msg.mdocOk = true; S.msg.mdoc = httpsUrl(url) ? `Documento criado. <a href="${esc(url)}" target="_blank" rel="noopener">Abrir</a>` : "Documento criado no Claude Docs.";
   }catch(e){
@@ -1556,23 +1557,26 @@ async function enviarDevolutiva(){
 /* ---------- Troca de relator (v1.5.1) ---------- */
 function relBotoes(c, id){
   if(!S.user || S.canWrite===false || !S.me?.id) return "";
+  if(!c.relatorId && c.relatorPrevisto) return S.isEditor===true ? `<button class="btn small" data-relfor="${esc(id)}">Trocar</button>` : "";
   if(!c.relatorId) return S.isEditor===true ? `<button class="btn small" data-relfor="${esc(id)}">Designar</button><button class="btn small" data-assumir="${esc(id)}">Assumir</button>` : `<button class="btn small" data-assumir="${esc(id)}">Assumir</button>`;
   return S.isEditor===true || c.relatorId===S.me.id ? `<button class="btn small" data-relfor="${esc(id)}">Trocar</button>` : "";
 }
 function relPickBox(c, cid, noPainel){
   const p = S.relPick; if(!p || p.cid!==cid || !c) return "";
-  return `<div class="panel" style="display:flex;flex-direction:column;gap:10px;margin-top:10px;max-width:560px">${noPainel ? `<h3>Relator de ${esc(c.nome)}</h3><p class="hint" style="margin:0">Atual: ${relatorHtml(c)}</p>` : ""}
-    <div class="field"><label for="rel-busca">Novo relator: busque pelo nome</label><input id="rel-busca" type="search" value="${esc(p.q||"")}" placeholder="Digite o nome de quem tem acesso à página" autocomplete="off"></div>
-    ${p.loading ? `<p class="hint" style="margin:0">Buscando…</p>` : ""}
-    ${p.res ? `<div class="results">${p.res.length ? p.res.map((h,i) => `<button data-relpick="${i}">${esc(h.name || "Sem nome")}${h.id===S.me?.id?' <span class="hint">· você</span>':""}</button>`).join("") : `<p class="hint" style="margin:0">Ninguém encontrado. Só aparecem pessoas da sua organização com acesso à página.</p>`}</div>` : ""}
-    <p class="hint" style="margin:0">A pessoa precisa ter acesso de Contribuidor ou Editor na página para preencher a análise.</p>
-    <div class="row">${c.relatorId ? `<button class="btn small" data-act="rel-ninguem">Deixar sem relator</button>` : ""}<button class="btn small" data-act="rel-fechar">Cancelar</button></div>
+  const q = String(p.q||"").trim();
+  return `<div class="panel" style="display:flex;flex-direction:column;gap:10px;margin-top:10px;max-width:600px">${noPainel ? `<h3>Relator de ${esc(c.nome)}</h3><p class="hint" style="margin:0">Atual: ${relatorHtml(c)}</p>` : ""}
+    <div class="field"><label for="rel-busca">Nome do novo relator</label><input id="rel-busca" type="search" value="${esc(p.q||"")}" placeholder="Digite o nome" autocomplete="off"></div>
+    ${q.length>=3 ? `<div><button class="btn small primary" data-act="rel-nome">Usar “${esc(q.slice(0,80))}” como relator</button></div>` : `<p class="hint" style="margin:0">Digite o nome completo e clique em “Usar … como relator”. Se a pessoa já tiver acesso à página, ela também aparece na lista abaixo e pode ser escolhida pela conta.</p>`}
+    ${p.loading ? `<p class="hint" style="margin:0">Buscando pessoas com acesso à página…</p>` : ""}
+    ${p.res && p.res.length ? `<div><p class="hint" style="margin:0 0 6px">Pessoas com acesso à página:</p><div class="results">${p.res.map((h,i) => `<button data-relpick="${i}">${esc(h.name || "Sem nome")}${h.id===S.me?.id?' <span class="hint">· você</span>':""}</button>`).join("")}</div></div>` : ""}
+    <p class="hint" style="margin:0">Escolher pela conta deixa o nome sempre atualizado e permite filtrar por relator. Pelo nome digitado, o curso fica com o nome, mas a pessoa só consegue preencher a análise depois de receber acesso de Contribuidor à página (botão Compartilhar).</p>
+    <div class="row">${c.relatorId || c.relatorPrevisto ? `<button class="btn small" data-act="rel-ninguem">Deixar sem relator</button>` : ""}<button class="btn small" data-act="rel-fechar">Cancelar</button></div>
   </div>`;
 }
 let relTimer = null;
 function relBuscar(q){
   const p = S.relPick; if(!p || !S.user) return;
-  p.q = q; clearTimeout(relTimer);
+  p.q = q; clearTimeout(relTimer); render();
   relTimer = setTimeout(async () => {
     p.loading = true; render();
     try{ const hits = await S.user.search(q); p.res = (hits || []).filter(h => h && h.id).slice(0, 12); }catch(e){ p.res = []; }
@@ -1581,7 +1585,7 @@ function relBuscar(q){
 }
 function relDefinir(id, cidX){
   const cid = cidX || S.relPick?.cid || S.cid, c = S.cursos[cid]; if(!c) return;
-  const patch = {relatorId:id || null, hist:histCaso(cid, id ? (c.relatorId ? "Relator alterado para" : (id===S.me?.id ? "Assumiu a relatoria" : "Relator designado")) : "Relatoria deixada sem relator")};
+  const patch = {relatorId:id || null, relatorPrevisto:"", hist:histCaso(cid, id ? (c.relatorId ? "Relator alterado para" : (id===S.me?.id ? "Assumiu a relatoria" : "Relator designado")) : "Relatoria deixada sem relator")};
   if(id && !(id===S.me?.id && !c.relatorId)) patch.hist[patch.hist.length-1].alvo = id;
   if(id && c.etapa==="Entrada e triagem") patch.etapa = "Verificação";
   writeCurso(cid, patch); S.relPick = null; toast(id ? "Relator atualizado." : "Curso sem relator."); render();
@@ -1826,7 +1830,7 @@ document.addEventListener("click", e => {
   if(t.dataset.copiarModelo){ const it = ITENS.find(x=>x.n==+t.dataset.copiarModelo), m=modo(curso().tipo); return copiar(it.modelo[m] ?? it.modelo.grad); }
   if(t.dataset.usar){ const n=+t.dataset.usar, s=analise().sugestoes?.itens?.[n]; if(s) writeAnalise(S.cid,{itens:{[n]:{situacao:s.situacao, obs:s.observacao}}}); return; }
   const act = t.dataset.act;
-  if(act==="assumir" && S.me?.id) return writeCurso(S.cid,{relatorId:S.me.id, etapa: curso().etapa==="Entrada e triagem"?"Verificação":curso().etapa, hist:histCaso(S.cid,"Assumiu a relatoria")});
+  if(act==="assumir" && S.me?.id) return writeCurso(S.cid,{relatorId:S.me.id, relatorPrevisto:"", etapa: curso().etapa==="Entrada e triagem"?"Verificação":curso().etapa, hist:histCaso(S.cid,"Assumiu a relatoria")});
   if(act==="claude") return rodarClaude();
   if(act==="ident-aplicar"){ const a=analise(), patch=identPatch(curso(), a, a.sugestoes?.identificacao); if(Object.keys(patch).length){ writeAnalise(S.cid,{identificacao:patch, identificacaoIA:[...new Set([...(a.identificacaoIA||[]), ...Object.keys(patch)])]}); toast(Object.keys(patch).length+" campos preenchidos. Confira."); } return; }
   if(act==="parar"){ ctl?.abort(); return; }
@@ -1850,6 +1854,7 @@ document.addEventListener("click", e => {
   if(act==="rel-trocar"){ S.relPick = {cid:S.cid, q:"", res:null}; render(); relBuscar(""); setTimeout(() => document.getElementById("rel-busca")?.focus(), 0); return; }
   if(act==="rel-fechar"){ S.relPick = null; return render(); }
   if(act==="rel-ninguem") return relDefinir(null);
+  if(act==="rel-nome"){ const p = S.relPick, nome = String(p?.q||"").trim().slice(0,80); if(!p || nome.length<3) return; const c = S.cursos[p.cid]; if(!c) return; writeCurso(p.cid, {relatorId:null, relatorPrevisto:nome, hist:histCaso(p.cid, "Relator definido pelo nome: " + nome)}); S.relPick = null; toast("Relator definido: " + nome); return render(); }
   if(act==="rel-deixar") return relDefinir(null, S.cid);
   if(act==="dv-gerar") return gerarApontamentos();
   if(act==="dv-add"){ const arr = apontsDv(); arr.push({item:null, tipo:"nota", trecho:"", novo:"", nota:"", usar:true}); salvarAponts(arr); return render(); }

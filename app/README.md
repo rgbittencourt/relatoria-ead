@@ -1,6 +1,6 @@
 # Código da página
 
-`index.html` é o código da página **Relatoria EaD dos PPCs**, publicada no Claude (claude.ai) e compartilhada com a Equipe Multidisciplinar de EaD. Versão: **v1.5.2**.
+`index.html` é o código da página **Relatoria EaD dos PPCs**, publicada no Claude (claude.ai) e compartilhada com a Equipe Multidisciplinar de EaD. Versão: **v1.5.3**.
 
 ## O que depende do Claude
 

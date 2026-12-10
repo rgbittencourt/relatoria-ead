@@ -2,6 +2,10 @@
 
 Relatoria EaD segue o versionamento semântico (MAJOR.MINOR.PATCH): correção sobe o último número, recurso novo sobe o do meio, e mudança que altera o jeito de trabalhar ou os dados guardados sobe o primeiro.
 
+## 1.5.3 – 09/12/2026
+
+- Relator definido pelo nome digitado, mesmo sem acesso à página
+
 ## 1.5.2 – 09/12/2026
 
 - Trocar, designar ou assumir o relator direto no Painel

@@ -37,7 +37,8 @@ O acesso é dado pelo dono da página, no botão Compartilhar do Claude: Visuali
 
 ### 3.2.1 Trocar o relator
 1. No Painel, na coluna Relator, clique em "Trocar" (ou "Designar", num curso sem relator); também dá para trocar na Análise do curso, em "Trocar relator". O botão aparece para Editores da página e para o próprio relator. Um curso sem relator mostra "Assumir" para quem quiser assumi-lo.
-1. Busque a pessoa pelo nome e clique nela. Só aparecem pessoas da organização com acesso à página.
+1. Digite o nome do novo relator e clique em "Usar … como relator". Se a pessoa já tiver acesso à página, ela também aparece numa lista e pode ser escolhida pela conta, o que mantém o nome sempre atualizado.
+1. Quem for definido pelo nome digitado só consegue preencher a análise depois de receber acesso de Contribuidor à página, no botão Compartilhar do Claude.
 1. Para deixar o curso sem relator, use "Deixar sem relator"; o próprio relator também pode usar "Deixar a relatoria". Um curso sem relator pode ser assumido por qualquer Contribuidor.
 1. A troca fica registrada na aba Histórico. A análise já preenchida continua no curso.
 
@@ -303,6 +304,7 @@ A conclusão sugerida é uma referência: quem decide é o relator. O encaminham
 - UC: unidade curricular.
 
 ### Versões
+- v1.5.3 (09/12/2026): relator pode ser definido pelo nome digitado, mesmo sem acesso à página.
 - v1.5.2 (09/12/2026): trocar, designar ou assumir o relator direto no Painel.
 - v1.5.1 (09/12/2026): trocar, designar ou deixar o relator de um curso, com registro no Histórico.
 - v1.5.0 (09/12/2026): aba Devolutiva, com apontamentos em Modo Sugestão e em vermelho no Google Docs, a partir de PPC em Google Docs, DOCX ou PDF, e parecer anexado no fim ou em documento separado.
