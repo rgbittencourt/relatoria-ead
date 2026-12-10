@@ -17,6 +17,9 @@ Cada relator analisa o PPC do seu curso item por item, com a lista de verificaç
 
 ## Funcionalidades
 
+**Início**
+- **Capa:** o app e a Equipe Multidisciplinar em destaque, o resumo do momento (cursos no fluxo, pauta, prazo) e atalhos para cada área.
+
 **Trabalho**
 - **Painel:** todos os cursos com tipo, relator, situação do PPC, etapa do fluxo e conclusão sugerida; troca de relator direto na lista; prazos da graduação (contagem até 20/05/2027) com a origem de cada data; pauta da próxima reunião de validação.
 - **Análise:** ficha de cada curso, com as abas Identificação, Itens a conferir (17 itens, com orientação, normas e texto-modelo do Guia), Parecer, Devolutiva e Histórico.
@@ -53,7 +56,7 @@ Integrações, pelos conectores da conta de cada pessoa: Google Drive (busca e l
 ```
 relatoria-ead/
 ├── app/
-│   ├── index.html        Código da página publicada no Claude (v1.5.4)
+│   ├── index.html        Código da página publicada no Claude (v1.6.0)
 │   └── img/              Imagens usadas pela página
 ├── assets/               Artes: marca e assinatura da Equipe Multidisciplinar, marca do app
 ├── docs/
@@ -85,6 +88,7 @@ Versionamento semântico (MAJOR.MINOR.PATCH). A versão em uso aparece na barra 
 
 | Versão | Data | Mudanças |
 |---|---|---|
+| 1.6.0 | 10/12/2026 | Capa (Início) com destaque para o app e para a Equipe Multidisciplinar, resumo do momento e atalhos |
 | 1.5.4 | 09/12/2026 | Nome do relator sem indicações extras no Painel, na ficha e nos Indicadores |
 | 1.5.3 | 09/12/2026 | Relator definido pelo nome digitado, mesmo sem acesso à página |
 | 1.5.2 | 09/12/2026 | Trocar, designar ou assumir o relator direto no Painel |

@@ -9,6 +9,7 @@ A Relatoria EaD organiza o trabalho da Equipe Multidisciplinar de EaD na anális
 Cada relator analisa o PPC do seu curso item por item, com a lista de verificação, o Guia de preenchimento e a base normativa lado a lado. A equipe acompanha o andamento de todos os cursos num só lugar, e as análises ficam salvas na própria página, compartilhadas entre todos.
 
 ### As telas
+- Início: a capa, com o resumo do momento (cursos no fluxo, pauta, prazo) e os atalhos para cada área. É a tela que abre primeiro.
 - Painel: os cursos, os prazos da graduação (contagem até 20/05/2027) e a pauta da próxima reunião de validação.
 - Análise: a ficha de um curso, com as abas Identificação, Itens a conferir, Parecer, Devolutiva e Histórico.
 - Indicadores: estatísticas e gráficos calculados a partir das análises gravadas.
@@ -304,6 +305,7 @@ A conclusão sugerida é uma referência: quem decide é o relator. O encaminham
 - UC: unidade curricular.
 
 ### Versões
+- v1.6.0 (10/12/2026): capa (Início), com resumo do momento, atalhos e como funciona.
 - v1.5.4 (09/12/2026): o nome do relator aparece sem indicações extras no Painel, na ficha e nos Indicadores.
 - v1.5.3 (09/12/2026): relator pode ser definido pelo nome digitado, mesmo sem acesso à página.
 - v1.5.2 (09/12/2026): trocar, designar ou assumir o relator direto no Painel.
