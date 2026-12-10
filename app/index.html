@@ -239,7 +239,7 @@ details.guide summary{cursor:pointer;color:var(--accent);font-size:13.5px;font-w
   <span><span class="r-k">Desenvolvido pelos</span> <strong>Profs. Rogério Bittencourt &amp; Sabrina Bleicher</strong></span>
   <img class="r-ino" src="img/inovalab-sig.png" alt="Logotipo do INOVALAB" width="43" height="26">
   <span class="r-sep r-s2" aria-hidden="true"></span>
-  <span class="r-app"><img src="img/relatoria-mark.svg" alt="" width="18" height="18"><span>Relatoria <em>EaD</em> · NEaD</span> <em class="r-ver" title="v1.5.3 (09/12/2026): relator definido pelo nome digitado. v1.5.2 (09/12/2026): trocar, designar ou assumir o relator direto no Painel. v1.5.1 (09/12/2026): trocar, designar ou deixar o relator. v1.5.0 (09/12/2026): aba Devolutiva no Google Docs (Modo Sugestão, tudo em vermelho, parecer anexado ou separado). v1.4.0 (09/12/2026): prazos do Painel com a origem de cada data e edição das datas da equipe. v1.3.0 (09/12/2026): Painel com prazos e pauta; aba Histórico; Indicadores; Biblioteca de normas com filtros e ficha completa; Manual reorganizado. v1.2.0 (09/12/2026): menu em dois grupos; Normativas e orientações editável (incluir, editar, revogar, retirar e restaurar, com busca); Manual de uso. v1.1.6 (09/12/2026): EaD do nome do app no estilo da barra de créditos. v1.1.5 (09/12/2026): nome do app abaixo da assinatura da Equipe. v1.1.4 (09/12/2026): assinatura da Equipe (versão em fundo escuro) no canto superior esquerdo. v1.1.3 (09/12/2026): logo da Equipe Multidisciplinar no canto superior esquerdo. v1.1.2 (09/12/2026): logo da Equipe Multidisciplinar de EaD no cabeçalho do Painel. v1.1.1 (09/12/2026): logos do IFSC e do INOVALAB só na barra de créditos. v1.1.0 (09/12/2026): marca do app e barra de créditos. v1.0.0 (20/10/2026): painel, análise dos 17 itens, pré-análise com o Claude, parecer, normativas e fluxo.">v1.5.3</em></span>
+  <span class="r-app"><img src="img/relatoria-mark.svg" alt="" width="18" height="18"><span>Relatoria <em>EaD</em> · NEaD</span> <em class="r-ver" title="v1.5.4 (09/12/2026): nome do relator sem indicações extras. v1.5.3 (09/12/2026): relator definido pelo nome digitado. v1.5.2 (09/12/2026): trocar, designar ou assumir o relator direto no Painel. v1.5.1 (09/12/2026): trocar, designar ou deixar o relator. v1.5.0 (09/12/2026): aba Devolutiva no Google Docs (Modo Sugestão, tudo em vermelho, parecer anexado ou separado). v1.4.0 (09/12/2026): prazos do Painel com a origem de cada data e edição das datas da equipe. v1.3.0 (09/12/2026): Painel com prazos e pauta; aba Histórico; Indicadores; Biblioteca de normas com filtros e ficha completa; Manual reorganizado. v1.2.0 (09/12/2026): menu em dois grupos; Normativas e orientações editável (incluir, editar, revogar, retirar e restaurar, com busca); Manual de uso. v1.1.6 (09/12/2026): EaD do nome do app no estilo da barra de créditos. v1.1.5 (09/12/2026): nome do app abaixo da assinatura da Equipe. v1.1.4 (09/12/2026): assinatura da Equipe (versão em fundo escuro) no canto superior esquerdo. v1.1.3 (09/12/2026): logo da Equipe Multidisciplinar no canto superior esquerdo. v1.1.2 (09/12/2026): logo da Equipe Multidisciplinar de EaD no cabeçalho do Painel. v1.1.1 (09/12/2026): logos do IFSC e do INOVALAB só na barra de créditos. v1.1.0 (09/12/2026): marca do app e barra de créditos. v1.0.0 (20/10/2026): painel, análise dos 17 itens, pré-análise com o Claude, parecer, normativas e fluxo.">v1.5.4</em></span>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -507,7 +507,7 @@ const main = document.getElementById("main");
 
 function relatorHtml(c){
   if(c.relatorId){ const p = S.profiles[c.relatorId]; return esc(p?.name || "Relator(a) designado(a)") + (p?.isMe?' <span class="chip c-acc">você</span>':''); }
-  return c.relatorPrevisto ? esc(c.relatorPrevisto)+' <span class="hint">(nome digitado)</span>' : '<span class="muted">sem relator</span>';
+  return c.relatorPrevisto ? esc(c.relatorPrevisto) : '<span class="muted">sem relator</span>';
 }
 function semDb(){
   return `<div class="panel empty">Os cursos e as análises da equipe ficam guardados nesta página e aparecem quando ela é aberta no Claude com sua conta. As abas Normativas e Fluxo funcionam normalmente.</div>`;
@@ -1058,6 +1058,7 @@ function vManual(){
       </ul>
       <h3>Versões</h3>
       <ul>
+        <li>v1.5.4 (09/12/2026): o nome do relator aparece sem indicações extras no Painel, na ficha e nos Indicadores.</li>
         <li>v1.5.3 (09/12/2026): relator pode ser definido pelo nome digitado, mesmo sem acesso à página.</li>
         <li>v1.5.2 (09/12/2026): trocar, designar ou assumir o relator direto no Painel.</li>
         <li>v1.5.1 (09/12/2026): trocar, designar ou deixar o relator de um curso, com registro no Histórico.</li>
@@ -1089,7 +1090,7 @@ async function criarManualDoc(){
   S.busy.mdoc = true; S.msg.mdoc = ""; render();
   try{
     while(new TextEncoder().encode(md).length > 31000) md = md.slice(0, md.length-2000);
-    const r = await S.mcp.callTool("Claude Docs","batch",{container:{kind:"project",create:{name:"Manual de uso – Relatoria EaD v1.5.3",doc:{markdown:md}}},batch:[]});
+    const r = await S.mcp.callTool("Claude Docs","batch",{container:{kind:"project",create:{name:"Manual de uso – Relatoria EaD v1.5.4",doc:{markdown:md}}},batch:[]});
     const url = r.payload?.url;
     S.msg.mdocOk = true; S.msg.mdoc = httpsUrl(url) ? `Documento criado. <a href="${esc(url)}" target="_blank" rel="noopener">Abrir</a>` : "Documento criado no Claude Docs.";
   }catch(e){
@@ -1254,7 +1255,7 @@ function vIndicadores(){
     return {g, n:gi.length, resp:pc(resp), sim:pc(sim), par:pc(par), nao:pc(nao), ok:gi.filter(i => conc(i)==="Adequado").length, aj:gi.filter(i => conc(i)==="Adequado com ajustes").length, rq:gi.filter(i => conc(i)==="Requer revisão").length};
   }).filter(Boolean);
   const rel = {};
-  ids.forEach(i => { const c = S.cursos[i], k = c.relatorId || ("prev:" + (c.relatorPrevisto || "")); (rel[k] = rel[k] || {nome: c.relatorId ? (S.profiles[c.relatorId]?.name || "Relator(a)") : (c.relatorPrevisto ? c.relatorPrevisto + " (previsto)" : "Sem relator"), ana:0, val:0, fim:0}); const e = idxEtapa(c.etapa); if(e >= idxEtapa("Parecer final")) rel[k].fim++; else if(e >= idxEtapa("Validação")) rel[k].val++; else rel[k].ana++; });
+  ids.forEach(i => { const c = S.cursos[i], k = c.relatorId || ("prev:" + (c.relatorPrevisto || "")); (rel[k] = rel[k] || {nome: c.relatorId ? (S.profiles[c.relatorId]?.name || "Relator(a)") : (c.relatorPrevisto || "Sem relator"), ana:0, val:0, fim:0}); const e = idxEtapa(c.etapa); if(e >= idxEtapa("Parecer final")) rel[k].fim++; else if(e >= idxEtapa("Validação")) rel[k].val++; else rel[k].ana++; });
   const rels = Object.values(rel).sort((a,b) => (b.ana+b.val+b.fim)-(a.ana+a.val+a.fim));
   const maxR = Math.max(1, ...rels.map(r => r.ana+r.val+r.fim));
   const linhas = cronoLinhas();

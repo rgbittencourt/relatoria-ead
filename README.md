@@ -53,7 +53,7 @@ Integrações, pelos conectores da conta de cada pessoa: Google Drive (busca e l
 ```
 relatoria-ead/
 ├── app/
-│   ├── index.html        Código da página publicada no Claude (v1.5.3)
+│   ├── index.html        Código da página publicada no Claude (v1.5.4)
 │   └── img/              Imagens usadas pela página
 ├── assets/               Artes: marca e assinatura da Equipe Multidisciplinar, marca do app
 ├── docs/
@@ -85,6 +85,7 @@ Versionamento semântico (MAJOR.MINOR.PATCH). A versão em uso aparece na barra 
 
 | Versão | Data | Mudanças |
 |---|---|---|
+| 1.5.4 | 09/12/2026 | Nome do relator sem indicações extras no Painel, na ficha e nos Indicadores |
 | 1.5.3 | 09/12/2026 | Relator definido pelo nome digitado, mesmo sem acesso à página |
 | 1.5.2 | 09/12/2026 | Trocar, designar ou assumir o relator direto no Painel |
 | 1.5.1 | 09/12/2026 | Troca de relator com registro no Histórico |

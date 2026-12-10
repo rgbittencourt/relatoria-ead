@@ -304,6 +304,7 @@ A conclusão sugerida é uma referência: quem decide é o relator. O encaminham
 - UC: unidade curricular.
 
 ### Versões
+- v1.5.4 (09/12/2026): o nome do relator aparece sem indicações extras no Painel, na ficha e nos Indicadores.
 - v1.5.3 (09/12/2026): relator pode ser definido pelo nome digitado, mesmo sem acesso à página.
 - v1.5.2 (09/12/2026): trocar, designar ou assumir o relator direto no Painel.
 - v1.5.1 (09/12/2026): trocar, designar ou deixar o relator de um curso, com registro no Histórico.
