@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320">
+  <rect width="1200" height="320" fill="#ffffff"/>
+  <g transform="translate(70 40) scale(1.875)">
+    <g transform="translate(-3 3)">
+    <path d="M61 61H11A50 50 0 0 1 61 11Z" fill="#1d3a52"/>
+    <path d="M61 67V117A50 50 0 0 1 11 67Z" fill="#36678c"/>
+    <path d="M67 67H117A50 50 0 0 1 67 117Z" fill="#8fb3cc"/>
+    <path d="M73 55V5A50 50 0 0 1 123 55Z" fill="#d3b56e"/></g>
+  </g>
+  <text x="340" y="140" font-family="Source Serif 4, Georgia, serif" font-weight="600" font-size="64" fill="#1d3a52">Equipe Multidisciplinar</text>
+  <text x="342" y="192" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-weight="500" font-size="32" fill="#36678c">de Educação a Distância</text>
+  <rect x="342" y="214" width="72" height="3" fill="#d3b56e"/>
+  <text x="342" y="252" font-family="Source Sans 3, Helvetica, Arial, sans-serif" font-size="20" fill="#5a6776" letter-spacing="0.8">NEaD · IFSC Câmpus Florianópolis-Continente</text>
+</svg>
